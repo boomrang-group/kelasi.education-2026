@@ -4,10 +4,10 @@
 </footer>
 
 <!-- ============== Studio IA FAB (flottant) ============== -->
-<a href="https://studio.boomrang-group.com/" target="_blank" rel="noopener noreferrer" class="ia-fab" title="Accéder à Studio IA">
+<!-- <a href="https://studio.boomrang-group.com/" target="_blank" rel="noopener noreferrer" class="ia-fab" title="Accéder à Studio IA">
     <i class="fas fa-robot"></i>
     <span class="ia-badge">IA</span>
-</a>
+</a> -->
 
 <style>
 .ia-fab {
