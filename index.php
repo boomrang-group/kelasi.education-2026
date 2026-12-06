@@ -71,16 +71,23 @@ $total_profs = $stmt->fetchColumn();
     <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="img/favicon.png">
 
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- FontAwesome Icons (v6.5.1 CDN) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+        crossorigin="anonymous" />
 
     <style>
     :root {
@@ -100,11 +107,15 @@ $total_profs = $stmt->fetchColumn();
     }
 
     body {
-        font-family: 'Inter', sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
         background-color: #ffffff;
         color: var(--text-dark);
         overflow-x: hidden;
         padding-top: 76px;
+    }
+
+    .bg-custom-light {
+        background-color: var(--bg-light);
     }
 
     /* PRELOADER STYLING */
@@ -244,6 +255,22 @@ $total_profs = $stmt->fetchColumn();
         margin-bottom: 1rem;
     }
 
+    /* Hero Laptop Image Wrapper */
+    .hero-laptop-wrapper {
+        border-radius: 1.25rem;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        border: 1px solid #f1f5f9;
+    }
+
+    .hero-laptop-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+    }
+
     /* Marquee Slider */
     .marquee-wrapper {
         overflow: hidden;
@@ -353,8 +380,8 @@ $total_profs = $stmt->fetchColumn();
 
     .floating-badge {
         position: absolute;
-        bottom: 20px;
-        right: 20px;
+        bottom: 18px;
+        right: 18px;
         background: white;
         padding: 12px 20px;
         border-radius: 50rem;
@@ -538,19 +565,17 @@ $total_profs = $stmt->fetchColumn();
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold text-secondary" style="font-size: 0.95rem;">
                     <li class="nav-item"><a class="nav-link px-3 text-dark" href="#">Accueil</a></li>
                     <li class="nav-item"><a class="nav-link px-3" href="#features">Fonctionnalités</a></li>
-                    <!-- <li class="nav-item"><a class="nav-link px-3" href="#appareils">Interface</a></li> -->
                     <li class="nav-item"><a class="nav-link px-3" href="#espaces">Espaces</a></li>
                     <li class="nav-item"><a class="nav-link px-3" href="#partenaires">Partenaires</a></li>
                     <li class="nav-item"><a class="nav-link px-3" href="#blog">Actualités</a></li>
                     <li class="nav-item"><a class="nav-link px-3" href="#contact">Contact</a></li>
                 </ul>
                 <div class="d-flex align-items-center gap-2">
-                    <!-- Boutons Se connecter et S'inscrire ajoutés dans la navbar -->
                     <a href="login/" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold text-dark border-0">
-                        <i class="bi bi-box-arrow-in-right me-1"></i> Se connecter
+                        <i class="fa-solid fa-right-to-bracket me-1"></i> Se connecter
                     </a>
                     <a href="chox-compte.php" class="btn btn-custom-primary">
-                        <i class="bi bi-person-plus me-1"></i> S'inscrire
+                        <i class="fa-solid fa-user-plus me-1"></i> S'inscrire
                     </a>
                 </div>
             </div>
@@ -563,7 +588,7 @@ $total_profs = $stmt->fetchColumn();
             <div class="row align-items-center g-5">
                 <div class="col-lg-6 reveal">
                     <div class="badge-pill-custom mb-3">
-                        <i class="bi bi-mortarboard-fill me-1"></i> Plateforme de gestion scolaire de nouvelle génération
+                        <i class="fa-solid fa-graduation-cap me-1"></i> Plateforme de gestion scolaire de nouvelle génération
                     </div>
                     <h1 class="display-4 fw-extrabold text-dark tracking-tight mb-3" style="font-weight: 800;">
                         Pilotez votre établissement avec <span class="text-gradient">clarté</span> et simplicité
@@ -572,20 +597,20 @@ $total_profs = $stmt->fetchColumn();
                         Que vous soyez une école primaire, un lycée ou une université, <strong>Kelasi .Education</strong> regroupe la gestion de vos frais de scolarité, inscriptions, bulletins et absences sur un espace unique.
                     </p>
                     <div class="d-flex flex-wrap gap-3 mb-5">
-                        <a href="#contact" class="btn btn-custom-primary">Demander une démo <i class="bi bi-arrow-right ms-1"></i></a>
+                        <a href="#contact" class="btn btn-custom-primary">Demander une démo <i class="fa-solid fa-arrow-right ms-1"></i></a>
                         <a href="#features" class="btn btn-custom-outline">Découvrir nos fonctionnalités</a>
                     </div>
                     <div class="row border-top pt-4 g-3 text-secondary" style="font-size: 0.9rem;">
                         <div class="col-auto d-flex align-items-center gap-2">
-                            <i class="bi bi-check-circle-fill text-info fs-5"></i>
+                            <i class="fa-solid fa-circle-check text-info fs-5"></i>
                             <span><strong>Plus de 500+</strong><br>écoles actives</span>
                         </div>
                         <div class="col-auto d-flex align-items-center gap-2 ms-sm-4">
-                            <i class="bi bi-shield-check text-primary fs-5"></i>
+                            <i class="fa-solid fa-shield-halved text-primary fs-5"></i>
                             <span><strong>99.9%</strong><br>disponibilité</span>
                         </div>
                         <div class="col-auto d-flex align-items-center gap-2 ms-sm-4">
-                            <i class="bi bi-headset fs-5" style="color: var(--accent-purple);"></i>
+                            <i class="fa-solid fa-headset fs-5" style="color: var(--accent-purple);"></i>
                             <span><strong>Support</strong><br>24/7 dédié</span>
                         </div>
                     </div>
@@ -593,81 +618,30 @@ $total_profs = $stmt->fetchColumn();
 
                 <div class="col-lg-6 reveal">
                     <div class="position-relative">
-                        <div class="laptop-frame">
-                            <div class="ui-dashboard-mockup">
-                                <div class="dash-header">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="fw-bold text-dark" style="font-size: 0.75rem;">Raynée International School</div>
-                                        <span class="text-muted" style="font-size: 0.65rem;">kelasi.education/@raynee-inter</span>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <div class="text-end">
-                                            <div class="fw-bold text-dark" style="font-size: 0.65rem;">N'YESI MPOLO</div>
-                                            <div class="text-muted" style="font-size: 0.55rem;">Administrateur</div>
-                                        </div>
-                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 22px; height: 22px; font-size: 0.65rem;">N</div>
-                                    </div>
+                        <div class="card card-custom p-3 bg-white text-dark shadow-lg">
+                            <img src="https://images.pexels.com/photos/5905702/pexels-photo-5905702.jpeg"
+                                class="img-fluid rounded-4" alt="Élèves et enseignant en classe en Afrique">
+                            <div class="p-3 d-flex align-items-center justify-content-between">
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-brand-blue">Gestion 360° Unifiée</h6>
+                                    <small class="text-muted">Inscriptions, notes, présence & finances</small>
                                 </div>
-                                <div class="d-flex">
-                                    <div class="dash-sidebar" style="width: 28%;">
-                                        <div class="dash-sidebar-item active"><i class="bi bi-speedometer2"></i> Tableau de bord</div>
-                                        <div class="dash-sidebar-item"><i class="bi bi-door-closed"></i> Classes</div>
-                                        <div class="dash-sidebar-item"><i class="bi bi-person-badge"></i> Enseignants</div>
-                                        <div class="dash-sidebar-item"><i class="bi bi-people"></i> Élèves</div>
-                                        <div class="dash-sidebar-item"><i class="bi bi-journal-text"></i> Nos cours</div>
-                                        <div class="dash-sidebar-item"><i class="bi bi-wallet2"></i> Finances (Scolarité)</div>
-                                    </div>
-                                    <div class="p-3" style="width: 72%;">
-                                        <div class="fw-bold text-dark mb-1" style="font-size: 0.8rem;">TABLEAU DE BORD !</div>
-                                        <div class="text-muted mb-3" style="font-size: 0.6rem;">Bienvenue à l'école : <strong>Raynée International School</strong></div>
-                                        <div class="row g-2 mb-2">
-                                            <div class="col-6">
-                                                <div class="dash-stat-card">
-                                                    <div class="dash-stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-people-fill"></i></div>
-                                                    <div>
-                                                        <div class="text-muted" style="font-size: 0.55rem;">Élèves</div>
-                                                        <div class="fw-bold text-dark" style="font-size: 0.85rem;">46</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-6">
-                                                <div class="dash-stat-card">
-                                                    <div class="dash-stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-person-workspace"></i></div>
-                                                    <div>
-                                                        <div class="text-muted" style="font-size: 0.55rem;">Enseignants</div>
-                                                        <div class="fw-bold text-dark" style="font-size: 0.85rem;">31</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-6">
-                                                <div class="dash-stat-card">
-                                                    <div class="dash-stat-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-easel"></i></div>
-                                                    <div>
-                                                        <div class="text-muted" style="font-size: 0.55rem;">Classes</div>
-                                                        <div class="fw-bold text-dark" style="font-size: 0.85rem;">59</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-6">
-                                                <div class="dash-stat-card">
-                                                    <div class="dash-stat-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-cash"></i></div>
-                                                    <div>
-                                                        <div class="text-muted" style="font-size: 0.55rem;">Finances</div>
-                                                        <div class="fw-bold text-dark" style="font-size: 0.85rem;">$ 4,078.00</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">
+                                    <i class="fas fa-check-circle me-1"></i> En direct
+                                </span>
                             </div>
+                        </div>
+                    </div>
+                    <!-- <div class="position-relative">
+                        <div class="hero-laptop-wrapper">
+                            <img src="img/laptop-kelasi-dashboard.png" alt="Dashboard Kelasi sur ordinateur" class="hero-laptop-img">
                         </div>
 
                         <div class="floating-badge">
-                            <i class="bi bi-patch-check-fill text-success fs-4"></i>
+                            <i class="fa-solid fa-circle-check text-success fs-4"></i>
                             <span>Tableau de bord en temps réel <br><small class="text-muted fw-normal">Raynée International School</small></span>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </div>
         </div>
@@ -678,7 +652,7 @@ $total_profs = $stmt->fetchColumn();
         <div class="container mb-3 text-center reveal">
             <span class="text-uppercase small fw-bold text-muted tracking-wider d-block mb-3">Adopté par plus de 500+ grands établissements scolaires</span>
             <a href="nos_ecole.php" class="btn btn-primary rounded-pill px-4 fw-bold">
-                Voir toutes les écoles <i class="fas fa-arrow-right ms-1"></i>
+                Voir toutes les écoles <i class="fa-solid fa-arrow-right ms-1"></i>
             </a>
         </div>
 
@@ -713,30 +687,30 @@ $total_profs = $stmt->fetchColumn();
                     <div class="d-flex flex-column gap-3">
                         <div class="counter-item-row">
                             <div class="counter-icon-box bg-primary-subtle text-brand-blue">
-                                <i class="fas fa-school"></i>
+                                <i class="fa-solid fa-building"></i>
                             </div>
                             <div>
-                                <div class="counter-value text-brand-blue counter" data-target="<?= $total_ecoles ?>">0</div>
+                                <div class="counter-value text-brand-blue counter" data-target="<?= (int) $total_ecoles ?>" data-prefix="+">+0</div>
                                 <h6 class="fw-bold text-dark mb-0">Établissements Partenaires</h6>
                             </div>
                         </div>
 
                         <div class="counter-item-row">
                             <div class="counter-icon-box bg-info-subtle text-brand-cyan">
-                                <i class="fas fa-user-graduate"></i>
+                                <i class="fa-solid fa-graduation-cap"></i>
                             </div>
                             <div>
-                                <div class="counter-value text-brand-cyan counter" data-target="<?= $total_eleves ?>">0</div>
+                                <div class="counter-value text-brand-cyan counter" data-target="<?= (int) $total_eleves ?>" data-prefix="+">+0</div>
                                 <h6 class="fw-bold text-dark mb-0">Élèves Accompagnés</h6>
                             </div>
                         </div>
 
                         <div class="counter-item-row">
                             <div class="counter-icon-box bg-warning-subtle text-brand-orange">
-                                <i class="fas fa-chalkboard-teacher"></i>
+                                <i class="fa-solid fa-chalkboard-user"></i>
                             </div>
                             <div>
-                                <div class="counter-value text-brand-orange counter" data-target="<?= $total_profs ?>">0</div>
+                                <div class="counter-value text-brand-orange counter" data-target="<?= (int) $total_profs ?>" data-prefix="+">+0</div>
                                 <h6 class="fw-bold text-dark mb-0">Enseignants Connectés</h6>
                             </div>
                         </div>
@@ -766,50 +740,81 @@ $total_profs = $stmt->fetchColumn();
             <div class="row g-4">
                 <div class="col-md-6 col-lg-4 reveal">
                     <div class="card card-custom p-4 h-100">
-                        <div class="icon-box"><i class="bi bi-cash-stack"></i></div>
+                        <div class="icon-box"><i class="fa-solid fa-money-bill-wave"></i></div>
                         <h5 class="fw-bold mb-2">Administration & finances</h5>
                         <p class="text-secondary small mb-0">Suivez les paiements des frais de scolarité, gérez la trésorerie et générez les reçus bancaires automatiquement.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
                     <div class="card card-custom p-4 h-100">
-                        <div class="icon-box"><i class="bi bi-person-check"></i></div>
+                        <div class="icon-box"><i class="fa-solid fa-user-check"></i></div>
                         <h5 class="fw-bold mb-2">Présences & retards en temps réel</h5>
                         <p class="text-secondary small mb-0">Un suivi instantané des absences pour informer immédiatement les parents d'élèves par SMS ou notifications.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
                     <div class="card card-custom p-4 h-100">
-                        <div class="icon-box"><i class="bi bi-journal-bookmark"></i></div>
+                        <div class="icon-box"><i class="fa-solid fa-book-open"></i></div>
                         <h5 class="fw-bold mb-2">Cahier de texte & devoirs en ligne</h5>
                         <p class="text-secondary small mb-0">Partage de cours, devoirs à domicile et ressources pédagogiques pour une continuité des apprentissages partout.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
                     <div class="card card-custom p-4 h-100">
-                        <div class="icon-box"><i class="bi bi-people"></i></div>
+                        <div class="icon-box"><i class="fa-solid fa-users"></i></div>
                         <h5 class="fw-bold mb-2">Portail dédié parents & élèves</h5>
                         <p class="text-secondary small mb-0">Accès direct aux notes, bulletins, devoirs, calendrier et messagerie sécurisée avec l'équipe enseignante.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
                     <div class="card card-custom p-4 h-100">
-                        <div class="icon-box"><i class="bi bi-award"></i></div>
+                        <div class="icon-box"><i class="fa-solid fa-award"></i></div>
                         <h5 class="fw-bold mb-2">Notes, évaluations & bulletins</h5>
                         <p class="text-secondary small mb-0">Calcul automatique des moyennes, génération des bulletins scolaires officiels et relevés de notes imprimables.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4 reveal">
                     <div class="card card-custom p-4 h-100">
-                        <div class="icon-box"><i class="bi bi-calendar3"></i></div>
+                        <div class="icon-box"><i class="fa-solid fa-calendar-days"></i></div>
                         <h5 class="fw-bold mb-2">Emploi du temps interactif</h5>
                         <p class="text-secondary small mb-0">Planification optimisée des salles et des cours avec alerte immédiate lors des changements d'horaires.</p>
                     </div>
                 </div>
+
+                <!-- Nouvelles fonctionnalités demandées -->
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="card card-custom p-4 h-100">
+                        <div class="icon-box"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <h5 class="fw-bold mb-2">Répétitorat</h5>
+                        <p class="text-secondary small mb-0">Encadrement personnalisé et sessions de soutien scolaire pour renforcer la réussite des élèves.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="card card-custom p-4 h-100">
+                        <div class="icon-box"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h5 class="fw-bold mb-2">Cours en ligne</h5>
+                        <p class="text-secondary small mb-0">Suivez et dispensez des cours à distance avec supports interactifs accessibles à tout moment.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="card card-custom p-4 h-100">
+                        <div class="icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h5 class="fw-bold mb-2">Studio IA</h5>
+                        <p class="text-secondary small mb-0">Assistez la préparation des fiches de cours, quiz, résumés et analyses pédagogiques grâce à l'IA.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="card card-custom p-4 h-100">
+                        <div class="icon-box"><i class="fa-solid fa-credit-card"></i></div>
+                        <h5 class="fw-bold mb-2">Paiement en ligne</h5>
+                        <p class="text-secondary small mb-0">Réglez les frais scolaires et inscriptions en toute sécurité avec confirmation et reçu instantanés.</p>
+                    </div>
+                </div>
+
                 <div class="col-12 reveal">
                     <div class="card card-custom p-4 text-center bg-white">
                         <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
-                            <div class="icon-box mb-0 me-2" style="width: 38px; height: 38px; font-size: 1.1rem;"><i class="bi bi-layers"></i></div>
+                            <div class="icon-box mb-0 me-2" style="width: 38px; height: 38px; font-size: 1.1rem;"><i class="fa-solid fa-layer-group"></i></div>
                             <h5 class="fw-bold mb-0">Gestion de la vie scolaire globale</h5>
                         </div>
                         <p class="text-secondary small mb-0 max-w-2xl mx-auto">Offrez à votre établissement un environnement numérique moderne, collaboratif et totalement sécurisé.</p>
@@ -824,16 +829,16 @@ $total_profs = $stmt->fetchColumn();
         <div class="container py-4 text-center reveal">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <span class="badge bg-info bg-opacity-20 text-info fw-bold px-3 py-2 rounded-pill mb-3">
-                        <i class="bi bi-rocket-takeoff-fill me-1"></i> Lancez votre établissement en ligne
+                    <span class="badge bg-info bg-opacity-20 text-white fw-bold px-3 py-2 rounded-pill mb-3">
+                        <i class="fa-solid fa-rocket me-1"></i> Lancez votre établissement en ligne
                     </span>
                     <h2 class="display-5 fw-bold mb-3">Créez maintenant votre école sur Kelasi</h2>
                     <p class="text-secondary mb-4" style="color: #94a3b8 !important;">
                         Digitalisez l'administration, facilitez le suivi des élèves et connectez vos enseignants en quelques minutes. Rejoignez notre réseau d'excellence dès aujourd'hui.
                     </p>
                     <div class="d-flex flex-wrap justify-content-center gap-3">
-                        <a href="register.php" class="btn btn-custom-primary btn-lg px-5 py-3">
-                            <i class="bi bi-plus-circle-fill me-2"></i> Créer mon école
+                        <a href="chox-compte.php" class="btn btn-custom-primary btn-lg px-5 py-3">
+                            <i class="fa-solid fa-circle-plus me-2"></i> Créer mon école
                         </a>
                         <a href="#contact" class="btn btn-outline-light rounded-pill px-5 py-3 fw-semibold">
                             En savoir plus
@@ -845,7 +850,7 @@ $total_profs = $stmt->fetchColumn();
     </section>
 
     <!-- SECTION 4: DEVICE ACCESSIBILITY -->
-    <section id="appareils" class="py-5 bg-white">
+    <section id="appareils" class="py-5 bg-white d-none">
         <div class="container py-4">
             <div class="text-center mb-5 reveal">
                 <span class="fw-bold text-uppercase fs-7" style="color: var(--primary-cyan);">ACCÈS PARTOUT</span>
@@ -869,18 +874,18 @@ $total_profs = $stmt->fetchColumn();
                             </div>
                             <div class="d-flex" style="min-height:220px;">
                                 <div class="dash-sidebar" style="width: 30%;">
-                                    <div class="dash-sidebar-item active"><i class="bi bi-speedometer2"></i> Tableau de bord</div>
-                                    <div class="dash-sidebar-item"><i class="bi bi-door-closed"></i> Classes</div>
-                                    <div class="dash-sidebar-item"><i class="bi bi-person-badge"></i> Enseignants</div>
-                                    <div class="dash-sidebar-item"><i class="bi bi-people"></i> Élèves</div>
-                                    <div class="dash-sidebar-item"><i class="bi bi-wallet2"></i> Finances</div>
+                                    <div class="dash-sidebar-item active"><i class="fa-solid fa-gauge-high"></i> Tableau de bord</div>
+                                    <div class="dash-sidebar-item"><i class="fa-solid fa-door-closed"></i> Classes</div>
+                                    <div class="dash-sidebar-item"><i class="fa-solid fa-id-badge"></i> Enseignants</div>
+                                    <div class="dash-sidebar-item"><i class="fa-solid fa-users"></i> Élèves</div>
+                                    <div class="dash-sidebar-item"><i class="fa-solid fa-wallet"></i> Finances</div>
                                 </div>
                                 <div class="p-2" style="width: 70%;">
                                     <div class="fw-bold text-dark mb-1" style="font-size: 0.75rem;">TABLEAU DE BORD !</div>
                                     <div class="row g-2 mb-2">
                                         <div class="col-6">
                                             <div class="dash-stat-card">
-                                                <div class="dash-stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-people-fill"></i></div>
+                                                <div class="dash-stat-icon bg-success bg-opacity-10 text-success"><i class="fa-solid fa-users"></i></div>
                                                 <div>
                                                     <div class="text-muted" style="font-size: 0.5rem;">Élèves</div>
                                                     <div class="fw-bold text-dark" style="font-size: 0.75rem;">46</div>
@@ -889,7 +894,7 @@ $total_profs = $stmt->fetchColumn();
                                         </div>
                                         <div class="col-6">
                                             <div class="dash-stat-card">
-                                                <div class="dash-stat-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-person-workspace"></i></div>
+                                                <div class="dash-stat-icon bg-primary bg-opacity-10 text-primary"><i class="fa-solid fa-chalkboard-user"></i></div>
                                                 <div>
                                                     <div class="text-muted" style="font-size: 0.5rem;">Enseignants</div>
                                                     <div class="fw-bold text-dark" style="font-size: 0.75rem;">31</div>
@@ -898,7 +903,7 @@ $total_profs = $stmt->fetchColumn();
                                         </div>
                                         <div class="col-6">
                                             <div class="dash-stat-card">
-                                                <div class="dash-stat-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-easel"></i></div>
+                                                <div class="dash-stat-icon bg-warning bg-opacity-10 text-warning"><i class="fa-solid fa-chalkboard"></i></div>
                                                 <div>
                                                     <div class="text-muted" style="font-size: 0.5rem;">Classes</div>
                                                     <div class="fw-bold text-dark" style="font-size: 0.75rem;">59</div>
@@ -907,7 +912,7 @@ $total_profs = $stmt->fetchColumn();
                                         </div>
                                         <div class="col-6">
                                             <div class="dash-stat-card">
-                                                <div class="dash-stat-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-cash"></i></div>
+                                                <div class="dash-stat-icon bg-danger bg-opacity-10 text-danger"><i class="fa-solid fa-money-bill-wave"></i></div>
                                                 <div>
                                                     <div class="text-muted" style="font-size: 0.5rem;">Finances</div>
                                                     <div class="fw-bold text-dark" style="font-size: 0.75rem;">$ 4,078.00</div>
@@ -935,18 +940,18 @@ $total_profs = $stmt->fetchColumn();
                         <div class="ui-dashboard-mockup p-2" style="min-height: 240px;">
                             <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
                                 <div class="fw-bold text-dark" style="font-size: 0.65rem;">Raynée School</div>
-                                <i class="bi bi-list fs-6 text-dark"></i>
+                                <i class="fa-solid fa-bars fs-6 text-dark"></i>
                             </div>
                             <div class="fw-bold text-dark mb-2" style="font-size: 0.65rem;">Vue Synthèse</div>
                             <div class="dash-stat-card mb-2">
-                                <div class="dash-stat-icon bg-success bg-opacity-10 text-success"><i class="bi bi-people-fill"></i></div>
+                                <div class="dash-stat-icon bg-success bg-opacity-10 text-success"><i class="fa-solid fa-users"></i></div>
                                 <div>
                                     <div class="text-muted" style="font-size: 0.5rem;">Élèves inscrits</div>
                                     <div class="fw-bold text-dark" style="font-size: 0.75rem;">46</div>
                                 </div>
                             </div>
                             <div class="dash-stat-card mb-2">
-                                <div class="dash-stat-icon bg-danger bg-opacity-10 text-danger"><i class="bi bi-cash"></i></div>
+                                <div class="dash-stat-icon bg-danger bg-opacity-10 text-danger"><i class="fa-solid fa-money-bill-wave"></i></div>
                                 <div>
                                     <div class="text-muted" style="font-size: 0.5rem;">Finances totales</div>
                                     <div class="fw-bold text-dark" style="font-size: 0.75rem;">$ 4,078.00</div>
@@ -1005,28 +1010,28 @@ $total_profs = $stmt->fetchColumn();
             <div class="row g-4">
                 <div class="col-md-6 col-lg-3 reveal">
                     <div class="card-dark-mode">
-                        <div class="icon-box-dark"><i class="bi bi-person-video3"></i></div>
+                        <div class="icon-box-dark"><i class="fa-solid fa-chalkboard-user"></i></div>
                         <h5 class="fw-bold fs-6">Enseignants</h5>
                         <p class="text-secondary small mb-0">Saisie simplifiée des notes, suivi des présences, cahier de texte et publication de cours.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3 reveal">
                     <div class="card-dark-mode">
-                        <div class="icon-box-dark"><i class="bi bi-building-gear"></i></div>
+                        <div class="icon-box-dark"><i class="fa-solid fa-building"></i></div>
                         <h5 class="fw-bold fs-6">Administrateurs</h5>
                         <p class="text-secondary small mb-0">Gestion comptable, inscription, statistiques financières et pilotage d'établissement.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3 reveal">
                     <div class="card-dark-mode">
-                        <div class="icon-box-dark"><i class="bi bi-heart-pulse"></i></div>
+                        <div class="icon-box-dark"><i class="fa-solid fa-heart-pulse"></i></div>
                         <h5 class="fw-bold fs-6">Parents</h5>
                         <p class="text-secondary small mb-0">Suivi en temps réel des notes, paiements scolaires, devoirs et contact direct avec l'école.</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3 reveal">
                     <div class="card-dark-mode">
-                        <div class="icon-box-dark"><i class="bi bi-mortarboard"></i></div>
+                        <div class="icon-box-dark"><i class="fa-solid fa-graduation-cap"></i></div>
                         <h5 class="fw-bold fs-6">Élèves</h5>
                         <p class="text-secondary small mb-0">Consultation des emplois du temps, remise des devoirs et consultation des relevés de notes.</p>
                     </div>
@@ -1047,7 +1052,7 @@ $total_profs = $stmt->fetchColumn();
                 <div class="col-md-4 reveal">
                     <div class="card card-custom p-4 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <div class="fs-3 mb-2" style="color: var(--accent-purple);"><i class="bi bi-quote"></i></div>
+                            <div class="fs-3 mb-2" style="color: var(--accent-purple);"><i class="fa-solid fa-quote-left"></i></div>
                             <p class="text-secondary small mb-4">"Depuis que nous utilisons Kelasi .Education, la gestion de nos frais scolaires est devenue fluide. Les reçus numériques et les rappels automatiques nous font gagner un temps précieux."</p>
                         </div>
                         <div class="d-flex align-items-center gap-3 pt-3 border-top">
@@ -1062,7 +1067,7 @@ $total_profs = $stmt->fetchColumn();
                 <div class="col-md-4 reveal">
                     <div class="card card-custom p-4 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <div class="fs-3 mb-2" style="color: var(--primary-cyan);"><i class="bi bi-quote"></i></div>
+                            <div class="fs-3 mb-2" style="color: var(--primary-cyan);"><i class="fa-solid fa-quote-left"></i></div>
                             <p class="text-secondary small mb-4">"La création des bulletins trimestriels me prenait des semaines. Avec Kelasi, tout est calculé automatiquement en un clic avec une présentation impeccable."</p>
                         </div>
                         <div class="d-flex align-items-center gap-3 pt-3 border-top">
@@ -1077,7 +1082,7 @@ $total_profs = $stmt->fetchColumn();
                 <div class="col-md-4 reveal">
                     <div class="card card-custom p-4 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <div class="fs-3 mb-2" style="color: var(--accent-purple);"><i class="bi bi-quote"></i></div>
+                            <div class="fs-3 mb-2" style="color: var(--accent-purple);"><i class="fa-solid fa-quote-left"></i></div>
                             <p class="text-secondary small mb-4">"L'application mobile parent est parfaite ! Je reçois une alerte immédiate si mon fils a un devoir ou une absence. Je recommande chaleureusement !"</p>
                         </div>
                         <div class="d-flex align-items-center gap-3 pt-3 border-top">
@@ -1103,7 +1108,7 @@ $total_profs = $stmt->fetchColumn();
                     <p class="text-secondary small my-3">Rejoignez plus de 500 écoles partenaires qui simplifient leur gestion au quotidien grâce à Kelasi .Education.</p>
 
                     <div class="d-flex align-items-center gap-3 p-3 bg-white rounded-3 shadow-sm mt-4 border border-light">
-                        <div class="icon-box mb-0"><i class="bi bi-envelope"></i></div>
+                        <div class="icon-box mb-0"><i class="fa-solid fa-envelope"></i></div>
                         <div>
                             <div class="text-muted small">Écrivez-nous directement</div>
                             <div class="fw-bold text-dark">contact@kelasi.education</div>
@@ -1166,7 +1171,7 @@ $total_profs = $stmt->fetchColumn();
                             </div>
                             <div class="d-flex align-items-center justify-content-between border-top pt-3 mt-3">
                                 <span class="badge bg-light text-primary small">Comptabilité</span>
-                                <a href="#" class="text-custom-primary text-decoration-none small fw-bold" style="color: var(--accent-purple);">Lire la suite <i class="bi bi-chevron-right"></i></a>
+                                <a href="#" class="text-custom-primary text-decoration-none small fw-bold" style="color: var(--accent-purple);">Lire la suite <i class="fa-solid fa-chevron-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1181,7 +1186,7 @@ $total_profs = $stmt->fetchColumn();
                             </div>
                             <div class="d-flex align-items-center justify-content-between border-top pt-3 mt-3">
                                 <span class="badge bg-light text-info small">Innovation</span>
-                                <a href="#" class="text-custom-primary text-decoration-none small fw-bold" style="color: var(--accent-purple);">Lire la suite <i class="bi bi-chevron-right"></i></a>
+                                <a href="#" class="text-custom-primary text-decoration-none small fw-bold" style="color: var(--accent-purple);">Lire la suite <i class="fa-solid fa-chevron-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1196,7 +1201,7 @@ $total_profs = $stmt->fetchColumn();
                             </div>
                             <div class="d-flex align-items-center justify-content-between border-top pt-3 mt-3">
                                 <span class="badge bg-light text-purple small" style="color: var(--accent-purple);">Bulletins</span>
-                                <a href="#" class="text-custom-primary text-decoration-none small fw-bold" style="color: var(--accent-purple);">Lire la suite <i class="bi bi-chevron-right"></i></a>
+                                <a href="#" class="text-custom-primary text-decoration-none small fw-bold" style="color: var(--accent-purple);">Lire la suite <i class="fa-solid fa-chevron-right"></i></a>
                             </div>
                         </div>
                     </div>
@@ -1237,8 +1242,8 @@ $total_profs = $stmt->fetchColumn();
                 </div>
                 <div class="col-md-6 col-lg-4">
                     <h6 class="fw-bold text-white mb-3 small text-uppercase">Contactez-nous</h6>
-                    <p class="text-secondary small mb-2"><i class="bi bi-geo-alt me-2"></i> Kinshasa, République Démocratique du Congo</p>
-                    <p class="text-secondary small mb-3"><i class="bi bi-envelope me-2"></i> contact@kelasi.education</p>
+                    <p class="text-secondary small mb-2"><i class="fa-solid fa-location-dot me-2"></i> Kinshasa, République Démocratique du Congo</p>
+                    <p class="text-secondary small mb-3"><i class="fa-solid fa-envelope me-2"></i> contact@kelasi.education</p>
                     <a href="#contact" class="btn btn-sm btn-custom-primary rounded-pill px-4">Demander une démonstration</a>
                 </div>
             </div>
@@ -1250,8 +1255,10 @@ $total_profs = $stmt->fetchColumn();
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" crossorigin="anonymous"></script>
 
     <!-- Preloader, Scroll Reveal & Counter Animation JS -->
     <script>
@@ -1304,7 +1311,8 @@ $total_profs = $stmt->fetchColumn();
 
         function startCounters() {
             counters.forEach(counter => {
-                const target = +counter.getAttribute('data-target');
+                const target = Number(counter.getAttribute('data-target')) || 0;
+                const prefix = counter.getAttribute('data-prefix') || '';
                 const duration = 1800; // ms
                 const step = Math.ceil(target / (duration / 20));
                 let count = 0;
@@ -1312,10 +1320,10 @@ $total_profs = $stmt->fetchColumn();
                 const updateCount = () => {
                     count += step;
                     if (count < target) {
-                        counter.innerText = count.toLocaleString();
+                        counter.innerText = prefix + count.toLocaleString('fr-FR');
                         setTimeout(updateCount, 20);
                     } else {
-                        counter.innerText = target.toLocaleString();
+                        counter.innerText = prefix + target.toLocaleString('fr-FR');
                     }
                 };
                 updateCount();
@@ -1343,7 +1351,7 @@ $total_profs = $stmt->fetchColumn();
                 const alertMsg = document.createElement('div');
                 alertMsg.className = 'alert alert-success mt-3 rounded-3';
                 alertMsg.innerHTML =
-                    '<i class="bi bi-check-circle-fill me-2"></i> Merci ! Votre demande a bien été enregistrée. Notre équipe vous recontactera sous 24h.';
+                    '<i class="fa-solid fa-circle-check me-2"></i> Merci ! Votre demande a bien été enregistrée. Notre équipe vous recontactera sous 24h.';
                 this.reset();
                 formContainer.appendChild(alertMsg);
                 setTimeout(() => alertMsg.remove(), 6000);
